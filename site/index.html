@@ -8,245 +8,416 @@
 <meta property="og:title" content="Unscroll: Shorts and Reels, blocked">
 <meta property="og:description" content="Free, open-source Android app that kicks you out of Shorts, Reels and TikTok. No internet permission, no account.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#E9ECE6">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2317201B'/%3E%3Crect x='9' y='7' width='14' height='18' rx='3' fill='none' stroke='%23E9ECE6' stroke-width='2.4'/%3E%3Cpath d='M6 26L26 6' stroke='%23FF5A4E' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#2C95E8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3' r='.8'%3E%3Cstop offset='0' stop-color='%23B8F0FF'/%3E%3Cstop offset='.5' stop-color='%2319A7F0'/%3E%3Cstop offset='1' stop-color='%23065FB0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='url(%23g)'/%3E%3Cellipse cx='32' cy='18' rx='20' ry='11' fill='%23fff' opacity='.55'/%3E%3Crect x='23' y='17' width='18' height='30' rx='4' fill='none' stroke='%23fff' stroke-width='3.5'/%3E%3Cpath d='M16 46L48 18' stroke='%23FF5A4E' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --stone: #E9ECE6;
-    --stone-deep: #DDE2D9;
-    --ink: #17201B;
-    --moss: #5B675F;
-    --line: #C6CEC3;
-    --signal: #FF5A4E;
-    --display: "Anybody", "Arial Black", sans-serif;
-    --body: "Atkinson Hyperlegible", system-ui, sans-serif;
-    --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+    --navy: #0B3A5B;
+    --navy-soft: #2D5A78;
+    --sky-1: #1478D8;
+    --sky-2: #3FB0F2;
+    --sky-3: #A8E4FF;
+    --grass: #2E9E3A;
+    --font: "Segoe UI Variable Display", "Segoe UI", "Hind", system-ui, sans-serif;
+    --mono: "Cascadia Code", Consolas, ui-monospace, monospace;
   }
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
   body {
     margin: 0;
-    background: var(--stone);
-    color: var(--ink);
-    font: 400 1.125rem/1.6 var(--body);
+    font: 400 1.125rem/1.6 var(--font);
+    color: var(--navy);
+    background: #CDEFFF;
+    overflow-x: hidden;
   }
   a { color: inherit; }
-  a:focus-visible, .btn:focus-visible {
-    outline: 3px solid var(--signal);
-    outline-offset: 3px;
-    border-radius: 6px;
-  }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-  .sr-only {
-    position: absolute; width: 1px; height: 1px; overflow: hidden;
-    clip: rect(0 0 0 0); white-space: nowrap;
-  }
+  a:focus-visible { outline: 3px solid #FFD24A; outline-offset: 3px; border-radius: 999px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding-inline: 24px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-  /* Top bar */
-  .bar { display: flex; align-items: center; justify-content: space-between; padding-block: 22px; }
-  .mark {
-    font: 800 1.35rem/1 var(--display);
-    font-stretch: 130%;
-    text-decoration: none;
-    display: inline-flex; align-items: center; gap: 10px;
+  /* ---------- Glossy building blocks ---------- */
+  .glass {
+    position: relative;
+    background: linear-gradient(180deg, rgba(255,255,255,.78), rgba(255,255,255,.42));
+    border: 1px solid rgba(255,255,255,.95);
+    border-radius: 28px;
+    box-shadow: 0 30px 60px -30px rgba(6, 70, 130, .45), inset 0 1px 0 #fff, inset 0 -12px 30px -18px rgba(120, 200, 255, .5);
+    -webkit-backdrop-filter: blur(18px) saturate(170%);
+    backdrop-filter: blur(18px) saturate(170%);
+    overflow: hidden;
   }
-  .mark svg { width: 28px; height: 28px; }
-  .bar nav { display: flex; gap: 24px; font-weight: 700; }
-  .bar nav a { text-decoration: none; padding: 6px 2px; }
-  .bar nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+  .glass::before {
+    content: "";
+    position: absolute; left: 0; right: 0; top: 0; height: 46%;
+    background: linear-gradient(180deg, rgba(255,255,255,.75), rgba(255,255,255,0));
+    border-radius: 28px 28px 60% 60% / 28px 28px 26px 26px;
+    pointer-events: none;
+  }
+  .glass > * { position: relative; }
 
-  /* Hero */
-  .hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-    gap: 48px;
-    align-items: center;
-    padding-block: 40px 96px;
+  .orb {
+    position: relative;
+    display: inline-grid; place-items: center;
+    flex: none;
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    color: #fff;
+    font-weight: 700;
+    background: radial-gradient(circle at 50% 120%, var(--c1) 0%, var(--c2) 55%, var(--c3) 100%);
+    box-shadow: 0 10px 18px -8px var(--c3), inset 0 -4px 10px rgba(255,255,255,.35), inset 0 2px 2px rgba(0,0,0,.08);
+    text-shadow: 0 1px 2px rgba(0,0,0,.35);
   }
-  h1 {
-    font: 900 clamp(2.4rem, 10.5vw, 5.6rem)/0.92 var(--display);
-    font-stretch: 150%;
-    letter-spacing: -0.02em;
-    margin: 0 0 28px;
+  .orb::after {
+    content: "";
+    position: absolute; left: 14%; right: 14%; top: 5%; height: 45%;
+    border-radius: 50%;
+    background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,255,255,.1));
   }
-  .lede { font-size: 1.25rem; max-width: 34em; margin: 0 0 36px; color: var(--ink); }
-  .actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .orb > * { position: relative; z-index: 1; }
+  .orb svg { width: 50%; height: 50%; }
+  .aqua  { --c1: #9BEAFF; --c2: #1AA6EE; --c3: #0560B4; }
+  .green { --c1: #C8FF8A; --c2: #49BE2E; --c3: #1E7A14; }
+  .red   { --c1: #FFB3A8; --c2: #F2463A; --c3: #A3150D; }
+  .pink  { --c1: #FFC2F0; --c2: #D63AA8; --c3: #6E1C9E; }
+  .blue  { --c1: #A9CCFF; --c2: #2F79F0; --c3: #0E3FA8; }
+  .sun   { --c1: #FFF6B0; --c2: #FFC928; --c3: #C98300; }
+  .ink   { --c1: #9AF4F0; --c2: #24304A; --c3: #05070D; }
+
   .btn {
-    display: inline-flex; align-items: center; gap: 12px;
-    font: 800 1.05rem/1 var(--display);
-    font-stretch: 120%;
+    position: relative;
+    display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+    padding: 17px 30px;
+    border-radius: 999px;
+    font: 600 1.08rem/1 var(--font);
     text-decoration: none;
-    padding: 18px 24px;
-    border-radius: 14px;
-    border: 2px solid var(--ink);
-    transition: transform .12s ease, background-color .12s ease;
+    white-space: nowrap;
+    transition: transform .15s ease, filter .15s ease;
   }
-  .btn svg { width: 20px; height: 20px; flex: none; }
-  .btn-main { background: var(--ink); color: var(--stone); }
-  .btn-main:hover { background: #26332B; }
-  .btn-quiet { background: transparent; }
-  .btn-quiet:hover { background: var(--stone-deep); }
-  .btn:active { transform: translateY(1px); }
-  .fine { margin: 16px 0 0; font-size: .95rem; color: var(--moss); }
+  .btn::before {
+    content: "";
+    position: absolute; left: 8px; right: 8px; top: 2px; height: 50%;
+    border-radius: 999px 999px 40% 40% / 999px 999px 14px 14px;
+    background: linear-gradient(180deg, rgba(255,255,255,.9), rgba(255,255,255,.12));
+    pointer-events: none;
+  }
+  .btn > * { position: relative; }
+  .btn svg { width: 22px; height: 22px; flex: none; }
+  .btn:hover { filter: brightness(1.06) saturate(1.1); transform: translateY(-1px); }
+  .btn:active { transform: translateY(1px); filter: brightness(.97); }
+  .btn-go {
+    color: #fff;
+    background: linear-gradient(180deg, #9BF06A 0%, #55C93A 48%, #2F9F1F 52%, #5BD03F 100%);
+    border: 1px solid #22811A;
+    box-shadow: 0 14px 28px -10px rgba(25, 120, 20, .7), inset 0 -3px 8px rgba(190,255,150,.5);
+    text-shadow: 0 1px 2px rgba(0, 60, 0, .55);
+  }
+  .btn-glass {
+    color: var(--navy);
+    background: linear-gradient(180deg, rgba(255,255,255,.75), rgba(255,255,255,.4));
+    border: 1px solid rgba(255,255,255,.85);
+    box-shadow: 0 14px 28px -14px rgba(0, 50, 110, .6), inset 0 -3px 10px rgba(255,255,255,.25);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    text-shadow: 0 1px 0 rgba(255,255,255,.8);
+  }
+  .btn-aqua {
+    color: #fff;
+    background: linear-gradient(180deg, #7FDCFF 0%, #1EA8F0 48%, #0B80D4 52%, #2BB4F5 100%);
+    border: 1px solid #0767B8;
+    box-shadow: 0 14px 28px -10px rgba(5, 90, 170, .7), inset 0 -3px 8px rgba(160,230,255,.5);
+    text-shadow: 0 1px 2px rgba(0, 40, 90, .5);
+  }
 
-  /* Phone */
-  .stage { display: flex; justify-content: center; }
+  /* ---------- Top bar ---------- */
+  .topbar { position: absolute; top: 18px; left: 0; right: 0; z-index: 10; }
+  .topbar .glass { border-radius: 999px; display: flex; align-items: center; justify-content: space-between; padding: 8px 10px 8px 12px; }
+  .topbar .glass::before { border-radius: 999px 999px 50% 50% / 999px 999px 18px 18px; }
+  .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 600; font-size: 1.3rem; color: var(--navy); }
+  .brand .orb { width: 40px; height: 40px; }
+  .topbar nav { display: flex; align-items: center; gap: 6px; }
+  .topbar nav a.link { text-decoration: none; font-weight: 500; padding: 10px 16px; border-radius: 999px; color: var(--navy); }
+  .topbar nav a.link:hover { background: rgba(255,255,255,.6); }
+  .topbar .btn { padding: 11px 20px; font-size: .98rem; }
+  .topbar .btn svg { width: 18px; height: 18px; }
+
+  /* ---------- Hero: sky, sun, clouds, hills ---------- */
+  .hero {
+    position: relative;
+    min-height: clamp(760px, 100svh, 980px);
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse 60% 50% at 78% 18%, rgba(255,255,230,.55), rgba(255,255,230,0) 70%),
+      linear-gradient(180deg, var(--sky-1) 0%, var(--sky-2) 45%, var(--sky-3) 78%, #E8FAFF 100%);
+    isolation: isolate;
+  }
+  .scene { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+  .sunball {
+    position: absolute; top: -170px; right: 6%;
+    width: 560px; height: 560px; border-radius: 50%;
+    background: radial-gradient(circle, #fff 0 9%, rgba(255,253,225,.95) 14%, rgba(255,240,170,.45) 30%, rgba(255,240,170,.12) 48%, rgba(255,240,170,0) 66%);
+  }
+  .ray {
+    position: absolute; top: 110px; right: calc(6% + 280px);
+    width: 1300px; height: 2px; transform-origin: 0 50%;
+    background: linear-gradient(90deg, rgba(255,255,255,.7), rgba(255,255,255,0));
+    filter: blur(1px);
+  }
+  .ray.r1 { transform: rotate(155deg); } .ray.r2 { transform: rotate(168deg); height: 3px; } .ray.r3 { transform: rotate(140deg); }
+  .flare { position: absolute; border-radius: 50%; }
+  .flare.f1 { width: 90px; height: 90px; top: 290px; right: 30%; background: radial-gradient(circle, rgba(180,255,220,0) 40%, rgba(180,255,220,.35) 62%, rgba(180,255,220,0) 72%); }
+  .flare.f2 { width: 34px; height: 34px; top: 390px; right: 39%; background: radial-gradient(circle, rgba(255,230,160,.55), rgba(255,230,160,0) 70%); }
+  .flare.f3 { width: 150px; height: 150px; top: 470px; right: 50%; background: radial-gradient(circle, rgba(160,220,255,0) 50%, rgba(160,220,255,.22) 66%, rgba(160,220,255,0) 74%); }
+  .swoosh { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+
+  .cloud {
+    position: absolute; width: var(--w); height: calc(var(--w) * .3);
+    border-radius: 999px;
+    background: radial-gradient(ellipse at 50% 25%, #fff 40%, #E3F4FF 100%);
+    filter: drop-shadow(0 14px 18px rgba(20, 100, 180, .18));
+    animation: drift var(--t) linear infinite;
+    opacity: .95;
+  }
+  .cloud::before, .cloud::after { content: ""; position: absolute; border-radius: 50%; background: radial-gradient(circle at 45% 35%, #fff 45%, #E3F4FF 100%); }
+  .cloud::before { width: 48%; aspect-ratio: 1; left: 14%; bottom: 30%; }
+  .cloud::after  { width: 34%; aspect-ratio: 1; left: 50%; bottom: 25%; }
+  @keyframes drift { from { transform: translateX(-30vw); } to { transform: translateX(130vw); } }
+
+  .hills { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 34%; min-height: 220px; }
+
+  .bubbles { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .bubbles i {
+    position: absolute; bottom: -60px; left: var(--x);
+    width: var(--s); height: var(--s); border-radius: 50%;
+    background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.95) 0 7%, rgba(255,255,255,.28) 20%, rgba(255,255,255,.05) 58%, rgba(210,245,255,.45) 100%);
+    border: 1px solid rgba(255,255,255,.6);
+    box-shadow: inset -3px -4px 8px rgba(120, 210, 255, .35);
+    animation: rise var(--d) linear infinite;
+    animation-delay: var(--dl);
+  }
+  @keyframes rise {
+    0%   { transform: translate(0, 0); opacity: 0; }
+    10%  { opacity: 1; }
+    50%  { transform: translate(var(--drift), -55vh); }
+    90%  { opacity: .9; }
+    100% { transform: translate(0, -110vh); opacity: 0; }
+  }
+
+  .hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: center;
+    min-height: clamp(760px, 100svh, 980px);
+    padding-block: 120px 80px;
+  }
+  .hero h1 {
+    margin: 0 0 22px;
+    font-weight: 300;
+    font-size: clamp(3rem, 6.6vw, 6rem);
+    line-height: .98;
+    letter-spacing: -0.03em;
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0, 50, 120, .35), 0 0 32px rgba(0, 70, 160, .45), 0 10px 30px rgba(0, 60, 140, .35);
+  }
+  .hero h1 strong { font-weight: 600; display: block; }
+  .lede { max-width: 31em; margin: 0 0 34px; color: #fff; font-size: 1.25rem; text-shadow: 0 1px 2px rgba(0, 50, 120, .45), 0 0 18px rgba(0, 60, 140, .45); }
+  .actions { display: flex; flex-wrap: wrap; gap: 14px; }
+  .fine { margin: 18px 0 0; font-size: .98rem; color: rgba(255,255,255,.9); text-shadow: 0 1px 6px rgba(0, 60, 130, .4); }
+  .fine a { color: #fff; }
+
+  /* ---------- The phone ---------- */
+  .stage { position: relative; display: flex; justify-content: center; }
+  .halo { position: absolute; width: 520px; height: 520px; top: 50%; left: 50%; transform: translate(-50%, -50%); border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,.75), rgba(255,255,255,0) 65%); }
   .phone {
     position: relative;
-    width: min(300px, 78vw);
+    width: min(310px, 76vw);
     aspect-ratio: 9 / 19;
-    border-radius: 44px;
-    background: var(--ink);
-    padding: 12px;
-    box-shadow: 0 40px 60px -30px rgba(23, 32, 27, .55);
+    padding: 11px;
+    border-radius: 48px;
+    background: linear-gradient(145deg, #5C6E80 0%, #142130 35%, #070D14 65%, #34414F 100%);
+    box-shadow: 0 50px 80px -30px rgba(0, 40, 90, .7), 0 0 0 1px rgba(255,255,255,.25), inset 0 1px 2px rgba(255,255,255,.6);
+    transform: rotate(-4deg);
   }
-  .screen {
-    position: relative; height: 100%;
-    border-radius: 33px;
-    overflow: hidden;
-    background: #000;
+  .phone::after {
+    content: ""; position: absolute; inset: 11px; border-radius: 38px; pointer-events: none; z-index: 5;
+    background: linear-gradient(118deg, rgba(255,255,255,.32) 0%, rgba(255,255,255,.1) 34%, rgba(255,255,255,0) 34.4%);
   }
-  .strip { height: 300%; animation: feed 10s infinite; }
+  .screen { position: relative; height: 100%; border-radius: 38px; overflow: hidden; background: #000; }
+  .strip { height: 300%; animation: feed 11s infinite; }
   .reel { height: calc(100% / 3); position: relative; }
   .reel:nth-child(1) { background: linear-gradient(160deg, #FF3CAC, #784BA0 60%, #2B86C5); }
   .reel:nth-child(2) { background: linear-gradient(200deg, #FFE53B, #FF2525 70%); }
   .reel:nth-child(3) { background: linear-gradient(170deg, #21D4FD, #B721FF); }
-  .reel .rail {
-    position: absolute; right: 14px; bottom: 90px;
-    display: grid; gap: 16px;
-  }
+  .reel .rail { position: absolute; right: 14px; bottom: 96px; display: grid; gap: 16px; }
   .reel .rail i { display: block; width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.85); }
-  .reel .cap { position: absolute; left: 16px; bottom: 40px; right: 70px; display: grid; gap: 8px; }
+  .reel .cap { position: absolute; left: 16px; bottom: 44px; right: 70px; display: grid; gap: 8px; }
   .reel .cap i { display: block; height: 9px; border-radius: 5px; background: rgba(255,255,255,.85); }
   .reel .cap i:last-child { width: 60%; }
 
+  /* The block screen: the feed turns into a meadow. */
   .block {
     position: absolute; inset: 0;
-    display: grid; place-content: center; text-align: center;
-    padding: 0 22px;
-    background: rgba(11, 11, 15, .95);
-    color: #F3F1EA;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    padding: 0 22px 60px;
+    background: linear-gradient(180deg, #1C8CE3 0%, #56BDF5 45%, #BDEBFF 80%);
+    color: #fff;
     opacity: 0;
-    animation: block 10s infinite;
+    animation: block 11s infinite;
   }
-  .block b { font: 800 1.6rem/1.1 var(--display); font-stretch: 115%; color: var(--signal); }
-  .block span { margin-top: 10px; font-size: 1rem; color: #C9C9CF; }
+  .block .mini-sun { position: absolute; top: -60px; right: -50px; width: 220px; height: 220px; border-radius: 50%;
+    background: radial-gradient(circle, #fff 0 10%, rgba(255,250,210,.8) 18%, rgba(255,250,210,0) 62%); }
+  .block .mini-hill { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 30%; }
+  .block .orb { width: 72px; height: 72px; margin-bottom: 18px; }
+  .block b { position: relative; font-weight: 600; font-size: 1.65rem; line-height: 1.1; text-shadow: 0 2px 10px rgba(0, 60, 140, .45); }
+  .block .msg { position: relative; margin-top: 8px; font-size: 1.02rem; text-shadow: 0 1px 8px rgba(0, 60, 140, .5); }
 
   .home {
     position: absolute; inset: 0;
-    background: #F6F7F4;
-    padding: 46px 16px 0;
+    background: linear-gradient(180deg, #F4FBFF, #E3F3FC);
+    padding: 52px 16px 0;
     opacity: 0;
-    animation: home 10s infinite;
+    animation: home 11s infinite;
   }
-  .home .vid { height: 92px; border-radius: 12px; background: #D5DBD2; margin-bottom: 10px; }
-  .home .t { height: 8px; border-radius: 4px; background: #C3CABF; margin: 0 0 22px; width: 70%; }
-  .home .tabs {
-    position: absolute; left: 0; right: 0; bottom: 0;
-    height: 58px; border-top: 1px solid #DDE1DA; background: #fff;
-    display: flex; justify-content: space-around; align-items: center;
-  }
-  .home .tabs i { width: 24px; height: 24px; border-radius: 7px; background: #CDD3CA; }
-  .home .tabs i:first-child { background: var(--ink); }
+  .home .vid { height: 96px; border-radius: 14px; margin-bottom: 10px; background: linear-gradient(135deg, #BDE6FA, #8ACBF0); }
+  .home .vid.g { background: linear-gradient(135deg, #C9F2B0, #86D36A); }
+  .home .t { height: 8px; border-radius: 4px; background: #BCD6E6; margin: 0 0 20px; width: 70%; }
+  .home .tabs { position: absolute; left: 0; right: 0; bottom: 0; height: 60px; background: rgba(255,255,255,.9); border-top: 1px solid #D5E8F3;
+    display: flex; justify-content: space-around; align-items: center; }
+  .home .tabs i { width: 24px; height: 24px; border-radius: 8px; background: #C4D8E5; }
+  .home .tabs i:first-child { background: linear-gradient(180deg, #5CCBFF, #0A86D8); box-shadow: 0 4px 10px -3px #0A86D8; }
 
   @keyframes feed {
-    0%, 12%   { transform: translateY(0); }
-    18%, 28%  { transform: translateY(-33.333%); }
-    34%, 84%  { transform: translateY(-66.666%); }
+    0%, 11%   { transform: translateY(0); }
+    16%, 26%  { transform: translateY(-33.333%); }
+    31%, 84%  { transform: translateY(-66.666%); }
     85%, 100% { transform: translateY(0); }
   }
   @keyframes block {
-    0%, 40%   { opacity: 0; transform: scale(1.04); }
-    44%, 76%  { opacity: 1; transform: scale(1); }
-    82%, 100% { opacity: 0; transform: scale(1); }
+    0%, 37%   { opacity: 0; transform: scale(1.06); }
+    41%, 74%  { opacity: 1; transform: scale(1); }
+    80%, 100% { opacity: 0; transform: scale(1); }
   }
   @keyframes home {
-    0%, 76%   { opacity: 0; }
-    80%, 94%  { opacity: 1; }
+    0%, 74%   { opacity: 0; }
+    78%, 95%  { opacity: 1; }
     100%      { opacity: 0; }
   }
 
-  /* Sections */
-  section { padding: 88px 0; border-top: 1px solid var(--line); }
-  h2 {
-    font: 850 clamp(2rem, 4.2vw, 3.1rem)/1 var(--display);
-    font-stretch: 140%;
-    letter-spacing: -0.01em;
-    margin: 0 0 18px;
+  /* ---------- Meadow sections ---------- */
+  .meadow {
+    position: relative;
+    background: linear-gradient(180deg, var(--grass) 0, #5BC24A 240px, #A9E37F 560px, #DCF4CC 900px, #E6F7FF 1500px, #CDEFFF 100%);
+    padding: 40px 0 120px;
   }
-  .intro { max-width: 36em; color: var(--moss); margin: 0 0 48px; }
+  .block-sec { padding: 72px 0; }
+  .sec-head { max-width: 40em; margin-bottom: 36px; }
+  h2 { margin: 0 0 12px; font-weight: 300; font-size: clamp(2.3rem, 4.4vw, 3.6rem); line-height: 1.02; letter-spacing: -0.02em; }
+  h2 strong { font-weight: 600; }
+  .sec-head p { margin: 0; color: var(--navy-soft); font-size: 1.15rem; }
+  .on-green h2 { color: #fff; text-shadow: 0 2px 16px rgba(10, 70, 10, .35); }
+  .on-green .sec-head p { color: #F0FFE8; text-shadow: 0 1px 8px rgba(10, 70, 10, .35); }
 
-  /* What it blocks */
-  .apps { width: 100%; border-collapse: collapse; }
-  .apps th, .apps td { text-align: left; vertical-align: top; padding: 18px 16px 18px 0; border-bottom: 1px solid var(--line); }
-  .apps thead th { font-weight: 700; color: var(--moss); font-size: 1rem; padding-bottom: 12px; }
-  .apps tbody th { font: 800 1.2rem/1.3 var(--display); font-stretch: 115%; width: 22%; }
-  .apps td:nth-child(2) { width: 40%; }
-  .apps .note { display: block; font-size: .92rem; color: var(--moss); margin-top: 4px; }
-  .x { color: var(--signal); font-weight: 700; }
+  .apps { padding: 10px 28px; }
+  .app { display: grid; grid-template-columns: 56px minmax(120px, .8fr) minmax(0, 1.4fr) minmax(0, 1.1fr); gap: 22px; align-items: center; padding: 18px 0; }
+  .app + .app { border-top: 1px solid rgba(11, 58, 91, .1); }
+  .app h3 { margin: 0; font-size: 1.3rem; font-weight: 600; }
+  .app .what { font-weight: 600; color: #C8281D; }
+  .app .what small { display: block; font-weight: 400; font-size: .92rem; color: var(--navy-soft); }
+  .app .keep { color: var(--navy-soft); }
+  .app .keep::before { content: "Still works: "; font-weight: 600; color: #2A8A1C; }
 
-  /* Steps */
-  .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; counter-reset: s; }
-  .steps li { counter-increment: s; }
-  .steps li::before {
-    content: counter(s);
-    display: block;
-    font: 900 4rem/1 var(--display);
-    font-stretch: 150%;
-    color: var(--signal);
-    margin-bottom: 14px;
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .steps li { padding: 30px 28px 32px; }
+  .steps .orb { width: 64px; height: 64px; font-size: 1.6rem; margin-bottom: 18px; }
+  .steps h3, .facts h3 { margin: 0 0 8px; font-weight: 600; font-size: 1.3rem; }
+  .steps p, .facts p { margin: 0; color: var(--navy-soft); }
+
+  .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .facts > div { display: flex; gap: 20px; align-items: flex-start; padding: 28px; }
+  .facts .orb { width: 60px; height: 60px; }
+
+  /* ---------- Lagoon ---------- */
+  .lagoon {
+    position: relative;
+    color: #fff;
+    background: linear-gradient(180deg, #3CCBEA 0%, #14A3D6 22%, #0874AE 55%, #04466E 100%);
+    padding: 40px 0 0;
+    isolation: isolate;
   }
-  .steps h3, .facts h3 { font: 800 1.3rem/1.2 var(--display); font-stretch: 115%; margin: 0 0 8px; }
-  .steps p, .facts p { margin: 0; color: var(--moss); }
-
-  /* Facts */
-  .facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 44px 64px; margin: 0; }
-  .facts > div { padding-left: 20px; border-left: 3px solid var(--ink); }
-  .facts .lead { border-left-color: var(--signal); }
-
-  /* Install */
-  .install { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 64px; align-items: start; }
-  .install ol { margin: 0; padding-left: 1.4em; }
-  .install li { padding-left: 8px; margin-bottom: 22px; }
-  .install li::marker { font: 800 1.1rem var(--display); color: var(--signal); }
-  .install strong { font-weight: 700; }
-  .path { font-weight: 700; white-space: nowrap; }
-
-  /* Source */
-  .source { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 64px; align-items: center; }
-  pre {
-    margin: 0;
-    background: var(--ink);
-    color: #DCE3DA;
-    border-radius: 18px;
-    padding: 26px 28px;
-    overflow-x: auto;
-    font: 400 .92rem/1.7 var(--mono);
+  .lagoon-fx { position: absolute; inset: 0; overflow: hidden; z-index: -1; pointer-events: none; }
+  .wave { position: absolute; left: 0; right: 0; top: 1px; width: 100%; height: 90px; transform: translateY(-100%); }
+  .godrays { position: absolute; inset: 0;
+    background: repeating-linear-gradient(105deg, rgba(255,255,255,0) 0 60px, rgba(255,255,255,.07) 60px 110px, rgba(255,255,255,0) 110px 200px);
+    -webkit-mask-image: linear-gradient(180deg, #000, transparent 70%); mask-image: linear-gradient(180deg, #000, transparent 70%); }
+  .lagoon h2 { color: #fff; text-shadow: 0 2px 16px rgba(0, 40, 90, .4); }
+  .lagoon .sec-head p { color: #DDF6FF; }
+  .glass-dark {
+    position: relative;
+    background: linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,.07));
+    border: 1px solid rgba(255,255,255,.55);
+    border-radius: 28px;
+    box-shadow: 0 30px 60px -30px rgba(0, 20, 50, .6), inset 0 1px 0 rgba(255,255,255,.6);
+    -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%);
+    overflow: hidden;
   }
-  pre .k { color: #9BD3AE; }
-  pre .s { color: #FFB4A9; }
-  pre .c { color: #7E8B83; }
+  .glass-dark::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 40%; pointer-events: none;
+    background: linear-gradient(180deg, rgba(255,255,255,.28), rgba(255,255,255,0)); border-radius: 28px 28px 60% 60% / 28px 28px 24px 24px; }
+  .glass-dark > * { position: relative; }
 
-  footer { border-top: 1px solid var(--line); padding: 36px 0 48px; color: var(--moss); font-size: .98rem; }
+  .install { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.2fr); gap: 40px; align-items: start; padding-block: 72px; }
+  .install ol { list-style: none; counter-reset: s; margin: 0; padding: 30px 30px 10px; }
+  .install li { counter-increment: s; display: grid; grid-template-columns: 44px 1fr; gap: 16px; margin-bottom: 24px; color: #E6F8FF; }
+  .install li::before { content: counter(s); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; font-weight: 700; color: #fff;
+    background: radial-gradient(circle at 50% 120%, #C8FF8A, #49BE2E 55%, #1E7A14); box-shadow: inset 0 -3px 8px rgba(255,255,255,.35), 0 8px 16px -8px #0b3a0b; text-shadow: 0 1px 2px rgba(0,0,0,.35); }
+  .install strong { color: #fff; font-weight: 600; }
+  .path { font-weight: 600; color: #fff; white-space: nowrap; }
+  .sec-head .cta { margin-top: 28px; }
+
+  .source { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 48px; align-items: center; padding-block: 40px 96px; }
+  .window { border-radius: 16px; overflow: hidden; box-shadow: 0 40px 70px -30px rgba(0, 15, 40, .8), 0 0 0 1px rgba(255,255,255,.5); }
+  .window .titlebar {
+    position: relative; display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 12px 10px 18px;
+    background: linear-gradient(180deg, rgba(210,240,255,.85), rgba(120,190,235,.75) 50%, rgba(90,165,220,.75) 51%, rgba(140,205,245,.8));
+    color: var(--navy); font-weight: 600; font-size: .98rem;
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  }
+  .window .caps { display: flex; gap: 4px; }
+  .window .caps i { width: 26px; height: 18px; border-radius: 5px; border: 1px solid rgba(255,255,255,.8);
+    background: linear-gradient(180deg, rgba(255,255,255,.75), rgba(180,220,245,.6) 50%, rgba(140,195,235,.6) 51%, rgba(200,235,255,.7)); }
+  .window .caps i:last-child { width: 42px; border-color: #8E1D14; background: linear-gradient(180deg, #F7A08F, #E0442F 50%, #B5200F 51%, #E85A3E); }
+  pre { margin: 0; padding: 24px 26px; overflow-x: auto; background: rgba(4, 30, 52, .92); color: #D6EEFF; font: 400 .92rem/1.7 var(--mono); }
+  pre .k { color: #8FE3FF; } pre .s { color: #B6F28A; } pre .c { color: #6F93AE; }
+
+  footer { border-top: 1px solid rgba(255,255,255,.2); padding: 30px 0 44px; color: #BFE6FA; font-size: .98rem; }
   footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
 
-  @media (max-width: 900px) {
-    .hero, .install, .source { grid-template-columns: minmax(0, 1fr); }
-    .hero { padding-block-start: 16px; gap: 56px; }
-    .steps, .facts { grid-template-columns: minmax(0, 1fr); }
-    .apps thead { display: none; }
-    .apps tr { display: block; border-bottom: 1px solid var(--line); padding: 14px 0; }
-    .apps th, .apps td { display: block; width: auto !important; border: 0; padding: 2px 0; }
+  /* ---------- Small screens ---------- */
+  @media (max-width: 940px) {
+    .hero-inner { grid-template-columns: minmax(0, 1fr); padding-block: 120px 120px; gap: 60px; }
+    .steps, .facts, .install, .source { grid-template-columns: minmax(0, 1fr); }
+    .app { grid-template-columns: 48px minmax(0, 1fr); gap: 4px 16px; }
+    .app .orb { width: 48px; height: 48px; grid-row: span 3; align-self: start; }
+    .topbar nav a.link { display: none; }
+    .sunball { top: auto; bottom: 8%; right: -160px; }
+    .ray, .flare { display: none; }
+    .cloud:not(.low) { display: none; }
+    .cloud.low { top: auto !important; bottom: 40%; }
+    .cloud.low ~ .cloud.low { bottom: 52%; }
   }
   @media (max-width: 520px) {
-    .bar nav { gap: 16px; font-size: 1rem; }
-    .btn { width: 100%; justify-content: center; }
+    .actions .btn { width: 100%; }
+    .apps { padding: 6px 20px; }
+    .facts > div { flex-direction: column; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .strip, .block, .home { animation: none; }
+    html { scroll-behavior: auto; }
+    .cloud, .bubbles i, .strip, .block, .home { animation: none; }
+    .cloud { left: var(--l, 0); }
+    .bubbles i { bottom: auto; top: var(--y, 50%); }
     .strip { transform: translateY(-66.666%); }
     .block { opacity: 1; }
     .btn { transition: none; }
@@ -255,128 +426,195 @@
 </head>
 <body>
 
-<header class="wrap bar">
-  <a class="mark" href="#top" aria-label="Unscroll home">
-    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#17201B"/><rect x="9" y="7" width="14" height="18" rx="3" fill="none" stroke="#E9ECE6" stroke-width="2.4"/><path d="M6 26L26 6" stroke="#FF5A4E" stroke-width="3" stroke-linecap="round"/></svg>
-    Unscroll
-  </a>
-  <nav aria-label="Main">
-    <a href="#install">Install</a>
-    <a href="https://github.com/wizardamxn/dopadead">GitHub</a>
-  </nav>
+<header class="topbar">
+  <div class="wrap">
+    <div class="glass">
+      <a class="brand" href="#top" aria-label="Unscroll home">
+        <span class="orb aqua" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M4 20L20 4" stroke="#FF5A4E" stroke-width="3"/></svg></span>
+        Unscroll
+      </a>
+      <nav aria-label="Main">
+        <a class="link" href="#how">How it works</a>
+        <a class="link" href="#install">Install</a>
+        <a class="link" href="https://github.com/wizardamxn/dopadead">GitHub</a>
+        <a class="btn btn-go" href="https://github.com/wizardamxn/dopadead/releases/latest/download/Unscroll.apk"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Download</span></a>
+      </nav>
+    </div>
+  </div>
 </header>
 
 <main id="top">
-  <div class="wrap hero">
-    <div>
-      <h1>Shorts and Reels, blocked.</h1>
-      <p class="lede">Unscroll is a free, open-source Android app. Open YouTube Shorts, Instagram Reels or TikTok and it puts you straight back on the app's home feed. Everything else in those apps keeps working.</p>
-      <div class="actions">
-        <a class="btn btn-main" href="https://github.com/wizardamxn/dopadead/releases/latest/download/Unscroll.apk">
-          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
-          Download APK
-        </a>
-        <a class="btn btn-quiet" href="https://github.com/wizardamxn/dopadead">
-          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
-          View source
-        </a>
+  <section class="hero">
+    <div class="scene" aria-hidden="true">
+      <div class="sunball"></div>
+      <div class="ray r1"></div><div class="ray r2"></div><div class="ray r3"></div>
+      <div class="flare f1"></div><div class="flare f2"></div><div class="flare f3"></div>
+      <svg class="swoosh" viewBox="0 0 1440 900" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="sw1" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <linearGradient id="sw2" x1="0" x2="1"><stop offset="0" stop-color="#B9FFE9" stop-opacity="0"/><stop offset=".6" stop-color="#B9FFE9" stop-opacity=".45"/><stop offset="1" stop-color="#B9FFE9" stop-opacity="0"/></linearGradient>
+        </defs>
+        <path d="M-80 690 C 320 560, 760 830, 1520 520" stroke="url(#sw1)" stroke-width="60" fill="none"/>
+        <path d="M-80 735 C 360 630, 820 860, 1520 600" stroke="url(#sw2)" stroke-width="22" fill="none"/>
+        <path d="M-80 770 C 380 690, 860 890, 1520 660" stroke="url(#sw1)" stroke-width="6" fill="none"/>
+      </svg>
+      <div class="cloud low" style="--w:300px; --l:4%; --t:95s; top:13%; animation-delay:-20s"></div>
+      <div class="cloud" style="--w:200px; --l:46%; --t:120s; top:4%; animation-delay:-70s"></div>
+      <div class="cloud" style="--w:380px; --l:70%; --t:140s; top:8%; animation-delay:-100s; opacity:.8"></div>
+      <div class="cloud low" style="--w:150px; --l:30%; --t:80s; top:20%; animation-delay:-50s; opacity:.85"></div>
+      <svg class="hills" viewBox="0 0 1440 320" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B4F08A"/><stop offset="1" stop-color="#4DB441"/></linearGradient>
+          <linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FE35E"/><stop offset=".55" stop-color="#47B53A"/><stop offset="1" stop-color="#2E9E3A"/></linearGradient>
+          <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
+        </defs>
+        <path d="M0 150 C 240 60, 480 70, 720 130 S 1200 60, 1440 110 L1440 320 L0 320 Z" fill="url(#h1)"/>
+        <path d="M0 230 C 300 140, 620 150, 900 210 S 1300 170, 1440 190 L1440 320 L0 320 Z" fill="url(#h2)"/>
+        <path d="M0 232 C 300 142, 620 152, 900 212 S 1300 172, 1440 192" stroke="#E9FFD2" stroke-width="6" fill="none" opacity=".75" filter="url(#soft)"/>
+        <path d="M0 152 C 240 62, 480 72, 720 132 S 1200 62, 1440 112" stroke="#F4FFE6" stroke-width="5" fill="none" opacity=".6" filter="url(#soft)"/>
+      </svg>
+      <div class="bubbles">
+        <i style="--x:6%;  --s:26px; --d:16s; --dl:-2s;  --drift:30px;  --y:30%"></i>
+        <i style="--x:14%; --s:12px; --d:12s; --dl:-7s;  --drift:-20px; --y:60%"></i>
+        <i style="--x:27%; --s:40px; --d:21s; --dl:-12s; --drift:40px;  --y:75%"></i>
+        <i style="--x:43%; --s:16px; --d:14s; --dl:-4s;  --drift:-30px; --y:20%"></i>
+        <i style="--x:52%; --s:30px; --d:19s; --dl:-15s; --drift:25px;  --y:50%"></i>
+        <i style="--x:66%; --s:14px; --d:13s; --dl:-9s;  --drift:-18px; --y:35%"></i>
+        <i style="--x:78%; --s:46px; --d:23s; --dl:-5s;  --drift:-36px; --y:68%"></i>
+        <i style="--x:90%; --s:20px; --d:15s; --dl:-11s; --drift:22px;  --y:42%"></i>
       </div>
-      <p class="fine">Version 0.6.0, 656 KB, Android 8 or newer. <a href="https://github.com/wizardamxn/dopadead/releases">All releases</a></p>
     </div>
 
-    <div class="stage">
-      <p class="sr-only">Animation: a phone scrolls through short videos, gets covered by a card reading "Shorts blocked. Not today. Go do something real.", then shows the app's normal home feed.</p>
-      <div class="phone" aria-hidden="true">
-        <div class="screen">
-          <div class="strip">
-            <div class="reel"><div class="rail"><i></i><i></i><i></i></div><div class="cap"><i></i><i></i></div></div>
-            <div class="reel"><div class="rail"><i></i><i></i><i></i></div><div class="cap"><i></i><i></i></div></div>
-            <div class="reel"><div class="rail"><i></i><i></i><i></i></div><div class="cap"><i></i><i></i></div></div>
-          </div>
-          <div class="block"><b>Shorts blocked</b><span>Not today. Go do something real.</span></div>
-          <div class="home">
-            <div class="vid"></div><div class="t"></div>
-            <div class="vid"></div><div class="t"></div>
-            <div class="vid"></div><div class="t"></div>
-            <div class="tabs"><i></i><i></i><i></i><i></i></div>
+    <div class="wrap hero-inner">
+      <div>
+        <h1>Shorts and Reels, <strong>blocked.</strong></h1>
+        <p class="lede">Unscroll is a free, open-source Android app. Open YouTube Shorts, Instagram Reels or TikTok and it puts you straight back on the app's home feed. Everything else in those apps keeps working.</p>
+        <div class="actions">
+          <a class="btn btn-go" href="https://github.com/wizardamxn/dopadead/releases/latest/download/Unscroll.apk">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+            <span>Download APK</span>
+          </a>
+          <a class="btn btn-glass" href="https://github.com/wizardamxn/dopadead">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+            <span>View source</span>
+          </a>
+        </div>
+        <p class="fine">Version 0.6.0, 656 KB, Android 8 or newer. <a href="https://github.com/wizardamxn/dopadead/releases">All releases</a></p>
+      </div>
+
+      <div class="stage">
+        <div class="halo" aria-hidden="true"></div>
+        <p class="sr-only">Animation: a phone scrolls through short videos, then the screen turns into a sunny meadow reading "Shorts blocked. Not today. Go do something real.", then shows the app's normal home feed.</p>
+        <div class="phone" aria-hidden="true">
+          <div class="screen">
+            <div class="strip">
+              <div class="reel"><div class="rail"><i></i><i></i><i></i></div><div class="cap"><i></i><i></i></div></div>
+              <div class="reel"><div class="rail"><i></i><i></i><i></i></div><div class="cap"><i></i><i></i></div></div>
+              <div class="reel"><div class="rail"><i></i><i></i><i></i></div><div class="cap"><i></i><i></i></div></div>
+            </div>
+            <div class="block">
+              <div class="mini-sun"></div>
+              <span class="orb red"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"><path d="M6 12h12"/></svg></span>
+              <b>Shorts blocked</b>
+              <span class="msg">Not today. Go do something real.</span>
+              <svg class="mini-hill" viewBox="0 0 300 100" preserveAspectRatio="none"><path d="M0 50 C 80 10, 170 20, 300 45 L300 100 L0 100 Z" fill="#7FD957"/><path d="M0 75 C 100 45, 200 55, 300 70 L300 100 L0 100 Z" fill="#3FAE3A"/></svg>
+            </div>
+            <div class="home">
+              <div class="vid"></div><div class="t"></div>
+              <div class="vid g"></div><div class="t"></div>
+              <div class="vid"></div><div class="t"></div>
+              <div class="tabs"><i></i><i></i><i></i><i></i></div>
+            </div>
           </div>
         </div>
       </div>
     </div>
+  </section>
+
+  <div class="meadow">
+    <section class="block-sec on-green" aria-labelledby="what">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="what">What gets <strong>blocked</strong></h2>
+          <p>Only the endless short-video feeds. Switch each app on or off inside Unscroll.</p>
+        </div>
+        <div class="glass apps">
+          <div class="app"><span class="orb red" aria-hidden="true">Y</span><h3>YouTube</h3><div class="what">The Shorts tab and any Short you open</div><div class="keep">videos, search, subscriptions</div></div>
+          <div class="app"><span class="orb pink" aria-hidden="true">I</span><h3>Instagram</h3><div class="what">The Reels tab, and reels opened from your feed or DMs</div><div class="keep">feed, stories, messages</div></div>
+          <div class="app"><span class="orb blue" aria-hidden="true">F</span><h3>Facebook</h3><div class="what">Reels<small>New rules, still being tuned.</small></div><div class="keep">feed, groups, Marketplace</div></div>
+          <div class="app"><span class="orb sun" aria-hidden="true">S</span><h3>Snapchat</h3><div class="what">Spotlight<small>New rules, still being tuned.</small></div><div class="keep">chat, camera, stories</div></div>
+          <div class="app"><span class="orb ink" aria-hidden="true">T</span><h3>TikTok</h3><div class="what">The whole app</div><div class="keep">nothing, it's all feed</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block-sec" id="how" aria-labelledby="how-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="how-h">What happens when you <strong>open Reels</strong></h2>
+          <p>Unscroll uses Android's Accessibility feature, the same one screen readers use, to see which screen is open.</p>
+        </div>
+        <ol class="steps">
+          <li class="glass"><span class="orb aqua" aria-hidden="true"><span>1</span></span><h3>It spots the feed</h3><p>It looks for the short-video player or a selected Reels or Shorts tab. Normal videos with "Shorts" in the title don't count.</p></li>
+          <li class="glass"><span class="orb aqua" aria-hidden="true"><span>2</span></span><h3>It covers the screen</h3><p>A "Blocked" card fills the screen for about a second, so the next clip never gets a chance to hook you.</p></li>
+          <li class="glass"><span class="orb aqua" aria-hidden="true"><span>3</span></span><h3>It moves you on</h3><p>It taps the app's own Home tab, so you land on the normal feed and can keep using the app.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="block-sec" aria-labelledby="trust">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="trust">Built to be <strong>trusted</strong></h2>
+          <p>An app that can see your screen should be small, open and offline. This one is.</p>
+        </div>
+        <div class="facts">
+          <div class="glass"><span class="orb green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0"/><path d="M3 3l18 18"/></svg></span><div><h3>No internet permission</h3><p>Android never gave Unscroll a way to go online, so nothing you see can leave your phone. No account, no ads, no analytics.</p></div></div>
+          <div class="glass"><span class="orb aqua" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg></span><div><h3>Only the apps you pick</h3><p>It listens only to the apps you switch on. Everything else on your phone is ignored.</p></div></div>
+          <div class="glass"><span class="orb sun" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><div><h3>Lockdown for weak moments</h3><p>Turn it on and blocked apps can't be switched off until you request an unlock and wait it out: 1, 6, 24 or 72 hours.</p></div></div>
+          <div class="glass"><span class="orb blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></span><div><h3>Tiny and readable</h3><p>About 650 KB, no third-party libraries. The whole app is under 2,000 lines of Kotlin you can read in an evening.</p></div></div>
+        </div>
+      </div>
+    </section>
   </div>
 
-  <section>
-    <div class="wrap">
-      <h2>What gets blocked</h2>
-      <p class="intro">Only the endless short-video feeds. Switch each app on or off inside Unscroll.</p>
-      <table class="apps">
-        <thead><tr><th scope="col">App</th><th scope="col">Blocked</th><th scope="col">Still works</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">YouTube</th><td class="x">The Shorts tab and any Short you open</td><td>Videos, search, subscriptions</td></tr>
-          <tr><th scope="row">Instagram</th><td class="x">The Reels tab, and reels opened from your feed or DMs</td><td>Feed, stories, messages</td></tr>
-          <tr><th scope="row">Facebook</th><td class="x">Reels<span class="note">New rules, still being tuned.</span></td><td>Feed, groups, Marketplace</td></tr>
-          <tr><th scope="row">Snapchat</th><td class="x">Spotlight<span class="note">New rules, still being tuned.</span></td><td>Chat, camera, stories</td></tr>
-          <tr><th scope="row">TikTok</th><td class="x">The whole app</td><td>Nothing. It's all feed.</td></tr>
-        </tbody>
-      </table>
+  <div class="lagoon">
+    <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 C 240 10, 480 10, 720 45 S 1200 85, 1440 35 L1440 90 L0 90 Z" fill="#3CCBEA"/><path d="M0 52 C 240 12, 480 12, 720 47 S 1200 87, 1440 37" stroke="#fff" stroke-opacity=".7" stroke-width="3" fill="none"/></svg>
+    <div class="lagoon-fx" aria-hidden="true">
+      <div class="godrays"></div>
+      <div class="bubbles">
+        <i style="--x:4%;  --s:18px; --d:18s; --dl:-3s;  --drift:20px;  --y:20%"></i>
+        <i style="--x:18%; --s:34px; --d:24s; --dl:-14s; --drift:-30px; --y:70%"></i>
+        <i style="--x:33%; --s:10px; --d:13s; --dl:-6s;  --drift:15px;  --y:45%"></i>
+        <i style="--x:61%; --s:24px; --d:20s; --dl:-10s; --drift:-22px; --y:30%"></i>
+        <i style="--x:74%; --s:14px; --d:15s; --dl:-1s;  --drift:18px;  --y:80%"></i>
+        <i style="--x:93%; --s:38px; --d:26s; --dl:-18s; --drift:-26px; --y:55%"></i>
+      </div>
     </div>
-  </section>
 
-  <section>
-    <div class="wrap">
-      <h2>What happens when you open Reels</h2>
-      <p class="intro">Unscroll uses Android's Accessibility feature, the same one screen readers use, to see which screen is open.</p>
-      <ol class="steps">
-        <li><h3>It spots the feed</h3><p>It looks for the short-video player or a selected Reels or Shorts tab. Normal videos with "Shorts" in the title don't count.</p></li>
-        <li><h3>It covers the screen</h3><p>A "Blocked" card fills the screen for about a second, so the next clip never gets a chance to hook you.</p></li>
-        <li><h3>It moves you on</h3><p>It taps the app's own Home tab, so you land on the normal feed and can keep using the app.</p></li>
+    <section class="wrap install" id="install" aria-labelledby="install-h">
+      <div class="sec-head">
+        <h2 id="install-h"><strong>Install</strong> in a minute</h2>
+        <p>Unscroll isn't on the Play Store, so Android asks a couple of extra questions the first time.</p>
+        <p class="cta"><a class="btn btn-go" href="https://github.com/wizardamxn/dopadead/releases/latest/download/Unscroll.apk"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Download APK</span></a></p>
+      </div>
+      <ol class="glass-dark">
+        <li><div><strong>Open the downloaded file.</strong> If Play Protect warns about an unknown app, tap <span class="path">More details</span>, then <span class="path">Install anyway</span>.</div></li>
+        <li><div><strong>Open Unscroll</strong> and tap <span class="path">Turn on in Accessibility settings</span>. Switch on <span class="path">Unscroll blocker</span>.</div></li>
+        <li><div><strong>Greyed-out switch?</strong> On Android 13 and newer, go to <span class="path">App info</span>, tap <span class="path">⋮</span>, then <span class="path">Allow restricted settings</span>, and try again.</div></li>
+        <li><div><strong>Keep it running.</strong> Follow the "Keep it running" card in the app so your phone's battery saver doesn't stop it overnight.</div></li>
       </ol>
-    </div>
-  </section>
+    </section>
 
-  <section>
-    <div class="wrap">
-      <h2>Built to be trusted</h2>
-      <p class="intro">An app that can see your screen should be small, open and offline. This one is.</p>
-      <div class="facts">
-        <div class="lead"><h3>No internet permission</h3><p>Android never gave Unscroll a way to go online, so nothing you see can leave your phone. No account, no ads, no analytics.</p></div>
-        <div><h3>Only the apps you pick</h3><p>It listens only to the apps you switch on. Everything else on your phone is ignored.</p></div>
-        <div><h3>Lockdown for weak moments</h3><p>Turn it on and blocked apps can't be switched off until you request an unlock and wait it out: 1, 6, 24 or 72 hours.</p></div>
-        <div><h3>Tiny and readable</h3><p>About 650 KB, no third-party libraries. The whole app is under 2,000 lines of Kotlin you can read in an evening.</p></div>
+    <section class="wrap source" aria-labelledby="src-h">
+      <div class="sec-head">
+        <h2 id="src-h">Open source, <strong>MIT licensed</strong></h2>
+        <p>Apps rename their screens in updates. When a block stops working, the fix is a line in a rules file, not a new app version. Unscroll's built-in Inspector shows you the new names.</p>
+        <p class="cta"><a class="btn btn-aqua" href="https://github.com/wizardamxn/dopadead"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span>wizardamxn/dopadead</span></a></p>
       </div>
-    </div>
-  </section>
-
-  <section id="install">
-    <div class="wrap install">
-      <div>
-        <h2>Install</h2>
-        <p class="intro">Unscroll isn't on the Play Store, so Android asks a couple of extra questions the first time.</p>
-        <a class="btn btn-main" href="https://github.com/wizardamxn/dopadead/releases/latest/download/Unscroll.apk">
-          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
-          Download APK
-        </a>
-      </div>
-      <ol>
-        <li><strong>Open the downloaded file.</strong> If Play Protect warns about an unknown app, tap <span class="path">More details</span>, then <span class="path">Install anyway</span>.</li>
-        <li><strong>Open Unscroll</strong> and tap <span class="path">Turn on in Accessibility settings</span>. Switch on <span class="path">Unscroll blocker</span>.</li>
-        <li><strong>Greyed-out switch?</strong> On Android 13 and newer, go to <span class="path">App info</span>, tap <span class="path">⋮</span>, then <span class="path">Allow restricted settings</span>, and try again.</li>
-        <li><strong>Keep it running.</strong> Follow the "Keep it running" card in the app so your phone's battery saver doesn't stop it overnight.</li>
-      </ol>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap source">
-      <div>
-        <h2>Open source, MIT licensed</h2>
-        <p class="intro">Apps rename their screens in updates. When a block stops working, the fix is a line in a rules file, not a new app version. Unscroll's built-in Inspector shows you the new names.</p>
-        <a class="btn btn-quiet" href="https://github.com/wizardamxn/dopadead">
-          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
-          wizardamxn/dopadead on GitHub
-        </a>
-      </div>
-      <pre aria-label="Example from rules.json"><code><span class="c">// app/src/main/assets/rules.json</span>
+      <div class="window">
+        <div class="titlebar"><span>rules.json</span><span class="caps" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <pre aria-label="Example from rules.json"><code><span class="c">// app/src/main/assets/rules.json</span>
 {
   <span class="k">"key"</span>: <span class="s">"instagram"</span>,
   <span class="k">"rules"</span>: [
@@ -388,16 +626,17 @@
       <span class="k">"viewId"</span>: <span class="s">"feed_tab"</span> }
   ]
 }</code></pre>
-    </div>
-  </section>
-</main>
+      </div>
+    </section>
 
-<footer>
-  <div class="wrap">
-    <span>Unscroll is MIT licensed. Not affiliated with YouTube, Instagram, Facebook, Snapchat or TikTok.</span>
-    <a href="https://github.com/wizardamxn/dopadead/issues">Report a block that stopped working</a>
+    <footer>
+      <div class="wrap">
+        <span>Unscroll is MIT licensed. Not affiliated with YouTube, Instagram, Facebook, Snapchat or TikTok.</span>
+        <a href="https://github.com/wizardamxn/dopadead/issues">Report a block that stopped working</a>
+      </div>
+    </footer>
   </div>
-</footer>
+</main>
 
 </body>
 </html>
