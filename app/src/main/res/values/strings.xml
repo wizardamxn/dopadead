@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Unscroll</string>
+    <string name="service_label">Unscroll blocker</string>
+    <string name="service_description">Unscroll reads the screen of YouTube, Instagram, Facebook, Snapchat and TikTok to spot Shorts, Reels and Spotlight, then takes you back out. It does not collect or send any data.</string>
+</resources>

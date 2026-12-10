@@ -1,0 +1,85 @@
+{
+  "version": 2,
+  "_readme": [
+    "How Unscroll recognises short-form screens. Edit this file when an app renames things.",
+    "Each rule matches when ALL of its conditions hold on the same screen element.",
+    "trigger: 'screen' = checked whenever the screen changes; 'click' = checked on the element you tapped (and its children).",
+    "viewId / insideViewId: hidden element names; a bare name like 'pivot_bar' gets '<package>:id/' added automatically.",
+    "text / desc: visible text / screen-reader label. 'Reels' matches 'Reels' and 'Reels, tab 3 of 5', not 'My Reels'.",
+    "selected: true = only when that tab is the selected one.",
+    "wholeApp: true = block the entire app (no rules needed).",
+    "escapeTo: the app's own Home tab, tried in order. After a block Unscroll taps it so you stay in the app on the normal feed. If none is on screen (e.g. a reel opened from a DM), it presses Back instead.",
+    "Find names with Inspector: turn it on in Unscroll, then run: adb logcat -s Unscroll"
+  ],
+  "apps": [
+    {
+      "key": "youtube",
+      "label": "YouTube Shorts",
+      "blockedTitle": "Shorts blocked",
+      "packages": ["com.google.android.youtube"],
+      "rules": [
+        { "name": "shorts-player", "trigger": "screen", "viewId": "reel_watch_player" },
+        { "name": "shorts-page", "trigger": "screen", "viewId": "reel_player_page_container" },
+        { "name": "shorts-tab-selected", "trigger": "screen", "desc": "Shorts", "insideViewId": "pivot_bar", "selected": true },
+        { "name": "shorts-tab-tap", "trigger": "click", "desc": "Shorts", "insideViewId": "pivot_bar" },
+        { "name": "shorts-tab-tap-text", "trigger": "click", "text": "Shorts", "insideViewId": "pivot_bar" }
+      ],
+      "escapeTo": [
+        { "name": "home-tab", "desc": "Home", "insideViewId": "pivot_bar" },
+        { "name": "home-tab-text", "text": "Home", "insideViewId": "pivot_bar" }
+      ]
+    },
+    {
+      "key": "instagram",
+      "label": "Instagram Reels",
+      "blockedTitle": "Reels blocked",
+      "packages": ["com.instagram.android"],
+      "rules": [
+        { "name": "reels-viewer", "trigger": "screen", "viewId": "clips_viewer_view_pager" },
+        { "name": "reels-tab-selected", "trigger": "screen", "viewId": "clips_tab", "selected": true },
+        { "name": "reels-tab-tap-id", "trigger": "click", "viewId": "clips_tab" },
+        { "name": "reels-tab-tap", "trigger": "click", "desc": "Reels", "insideViewId": "tab_bar" }
+      ],
+      "escapeTo": [
+        { "name": "home-tab", "viewId": "feed_tab" },
+        { "name": "home-tab-desc", "desc": "Home", "insideViewId": "tab_bar" }
+      ]
+    },
+    {
+      "key": "tiktok",
+      "label": "TikTok (whole app)",
+      "blockedTitle": "TikTok blocked",
+      "packages": ["com.zhiliaoapp.musically", "com.ss.android.ugc.trill", "com.zhiliaoapp.musically.go"],
+      "wholeApp": true
+    },
+    {
+      "key": "facebook",
+      "label": "Facebook Reels",
+      "blockedTitle": "Reels blocked",
+      "packages": ["com.facebook.katana"],
+      "rules": [
+        { "name": "reels-tab-selected", "trigger": "screen", "desc": "Reels", "selected": true },
+        { "name": "reels-tap", "trigger": "click", "desc": "Reels" },
+        { "name": "reels-tap-text", "trigger": "click", "text": "Reels" }
+      ],
+      "escapeTo": [
+        { "name": "home-tab", "desc": "Home" }
+      ]
+    },
+    {
+      "key": "snapchat",
+      "label": "Snapchat Spotlight",
+      "blockedTitle": "Spotlight blocked",
+      "packages": ["com.snapchat.android"],
+      "rules": [
+        { "name": "spotlight-tab-selected", "trigger": "screen", "desc": "Spotlight", "selected": true },
+        { "name": "spotlight-tap", "trigger": "click", "desc": "Spotlight" },
+        { "name": "spotlight-tap-text", "trigger": "click", "text": "Spotlight" }
+      ],
+      "escapeTo": [
+        { "name": "camera-tab", "desc": "Camera" },
+        { "name": "chat-tab", "desc": "Chat" }
+      ]
+    }
+  ]
+}
