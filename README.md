@@ -3,6 +3,8 @@
 Android app that blocks short-form feeds: YouTube Shorts, Instagram Reels, TikTok, Facebook Reels, Snapchat Spotlight.
 Kotlin, no libraries. Uses an Accessibility Service to read the screen and press Back/Home.
 
+- **Website:** https://dopadead.netlify.app (source in [site/](site/); deploy with `npx netlify-cli deploy --dir site --prod`)
+- **Download:** [latest APK](https://github.com/wizardamxn/dopadead/releases/latest/download/Unscroll.apk). Release builds need `keys/` (not in Git) and `.build.ps1 assembleRelease`.
 - **Plan & phases:** [PLAN.md](PLAN.md)
 - **Block rules:** [app/src/main/assets/rules.json](app/src/main/assets/rules.json). Edit this file when an app renames things.
 - **Status:** Phase 1 (YouTube) tested on a phone. Phase 2 (more apps), the Reels-loop fix, Phase 4 (soft Lockdown) and Phase 5 (keep-it-running checklist) built, waiting for phone testing. Phase 3 (browsers) skipped for now.
