@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -12,12 +14,25 @@ android {
         minSdk = 26
         targetSdk = 35
         versionCode = 7
-        versionName = "0.6.0-phase5"
+        versionName = "0.6.0"
     }
+
+    // The release key lives in keys/ (git-ignored). Without it, release builds come out unsigned.
+    val keyProps = rootProject.file("keys/release.properties")
+    val releaseKey = if (keyProps.exists()) {
+        val p = Properties().apply { keyProps.inputStream().use { load(it) } }
+        signingConfigs.create("release") {
+            storeFile = file(p.getProperty("storeFile"))
+            storePassword = p.getProperty("storePassword")
+            keyAlias = p.getProperty("keyAlias")
+            keyPassword = p.getProperty("keyPassword")
+        }
+    } else null
 
     buildTypes {
         release {
             isMinifyEnabled = false
+            signingConfig = releaseKey
         }
     }
 
