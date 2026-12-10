@@ -22,7 +22,6 @@
     --sky-3: #A8E4FF;
     --grass: #2E9E3A;
     --font: "Segoe UI Variable Display", "Segoe UI", "Hind", system-ui, sans-serif;
-    --mono: "Cascadia Code", Consolas, ui-monospace, monospace;
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
@@ -376,21 +375,7 @@
   .path { font-weight: 600; color: #fff; white-space: nowrap; }
   .sec-head .cta { margin-top: 28px; }
 
-  .source { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 48px; align-items: center; padding-block: 40px 96px; }
-  .window { border-radius: 16px; overflow: hidden; box-shadow: 0 40px 70px -30px rgba(0, 15, 40, .8), 0 0 0 1px rgba(255,255,255,.5); }
-  .window .titlebar {
-    position: relative; display: flex; align-items: center; justify-content: space-between;
-    padding: 10px 12px 10px 18px;
-    background: linear-gradient(180deg, rgba(210,240,255,.85), rgba(120,190,235,.75) 50%, rgba(90,165,220,.75) 51%, rgba(140,205,245,.8));
-    color: var(--navy); font-weight: 600; font-size: .98rem;
-    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-  }
-  .window .caps { display: flex; gap: 4px; }
-  .window .caps i { width: 26px; height: 18px; border-radius: 5px; border: 1px solid rgba(255,255,255,.8);
-    background: linear-gradient(180deg, rgba(255,255,255,.75), rgba(180,220,245,.6) 50%, rgba(140,195,235,.6) 51%, rgba(200,235,255,.7)); }
-  .window .caps i:last-child { width: 42px; border-color: #8E1D14; background: linear-gradient(180deg, #F7A08F, #E0442F 50%, #B5200F 51%, #E85A3E); }
-  pre { margin: 0; padding: 24px 26px; overflow-x: auto; background: rgba(4, 30, 52, .92); color: #D6EEFF; font: 400 .92rem/1.7 var(--mono); }
-  pre .k { color: #8FE3FF; } pre .s { color: #B6F28A; } pre .c { color: #6F93AE; }
+  .source { padding-block: 40px 96px; }
 
   footer { border-top: 1px solid rgba(255,255,255,.2); padding: 30px 0 44px; color: #BFE6FA; font-size: .98rem; }
   footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
@@ -398,7 +383,7 @@
   /* ---------- Small screens ---------- */
   @media (max-width: 940px) {
     .hero-inner { grid-template-columns: minmax(0, 1fr); padding-block: 120px 120px; gap: 60px; }
-    .steps, .facts, .install, .source { grid-template-columns: minmax(0, 1fr); }
+    .steps, .facts, .install { grid-template-columns: minmax(0, 1fr); }
     .app { grid-template-columns: 48px minmax(0, 1fr); gap: 4px 16px; }
     .app .orb { width: 48px; height: 48px; grid-row: span 3; align-self: start; }
     .topbar nav a.link { display: none; }
@@ -611,21 +596,6 @@
         <h2 id="src-h">Open source, <strong>MIT licensed</strong></h2>
         <p>Apps rename their screens in updates. When a block stops working, the fix is a line in a rules file, not a new app version. Unscroll's built-in Inspector shows you the new names.</p>
         <p class="cta"><a class="btn btn-aqua" href="https://github.com/wizardamxn/dopadead"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span>wizardamxn/dopadead</span></a></p>
-      </div>
-      <div class="window">
-        <div class="titlebar"><span>rules.json</span><span class="caps" aria-hidden="true"><i></i><i></i><i></i></span></div>
-        <pre aria-label="Example from rules.json"><code><span class="c">// app/src/main/assets/rules.json</span>
-{
-  <span class="k">"key"</span>: <span class="s">"instagram"</span>,
-  <span class="k">"rules"</span>: [
-    { <span class="k">"name"</span>: <span class="s">"reels-viewer"</span>,
-      <span class="k">"viewId"</span>: <span class="s">"clips_viewer_view_pager"</span> }
-  ],
-  <span class="k">"escapeTo"</span>: [
-    { <span class="k">"name"</span>: <span class="s">"home-tab"</span>,
-      <span class="k">"viewId"</span>: <span class="s">"feed_tab"</span> }
-  ]
-}</code></pre>
       </div>
     </section>
 
